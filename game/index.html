@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f443c">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="station.css">
+  <title>Dewpost · The coastal garden</title>
+</head>
+<body>
+  <main id="station">
+    <header class="mast">
+      <div class="mast-brand"><canvas id="brandmark" width="140" height="110" aria-hidden="true"></canvas><div><h1>Dewpost</h1><div class="brandline">Coastal garden &amp; parcel service</div></div></div>
+      <div class="header-right"><span id="route-count">0 / 3 parcels</span><button id="sound" title="Toggle sound" aria-label="Toggle sound"></button><button id="guide" title="Field guide" aria-label="Field guide">?</button></div>
+    </header>
+    <div class="spread">
+      <section class="field-page" aria-label="Interactive garden">
+        <div class="scene"><canvas id="field" tabindex="0" aria-label="Garden beds. Use arrows to select and Space to tend."></canvas>
+          <div class="place"><span class="locator" aria-hidden="true"></span> Gullstamp Head</div>
+          <div id="toast" role="status"></div>
+          <div id="dayturn" aria-hidden="true"></div>
+        </div>
+        <div class="bench">
+          <div class="toolset" aria-label="Gardening tools">
+            <button data-tool="water" title="Water (1)"><canvas width="96" height="76"></canvas><span>Water</span><kbd>1</kbd></button>
+            <button data-tool="sow" title="Sow (2)"><canvas width="96" height="76"></canvas><span>Sow</span><kbd>2</kbd></button>
+            <button data-tool="pick" title="Harvest (3)"><canvas width="96" height="76"></canvas><span>Harvest</span><kbd>3</kbd></button>
+          </div>
+          <div class="can-meter"><span class="small-label">Water can</span><div id="water-meter"></div></div>
+          <button id="end-day">End day <span>→</span></button>
+        </div>
+        <div class="field-line"><span id="inspect"></span><span id="soil"></span></div>
+      </section>
+      <aside class="ledger">
+        <section class="calendar"><div class="section-label"><span>Season calendar</span><span id="daynum"></span></div>
+          <div class="season-line"><h2 id="season"></h2><span id="sky"></span></div>
+          <div id="days"></div><div class="almanac" id="bonus"></div>
+        </section>
+        <section class="stores"><div class="section-label"><span>Station stores</span><span class="line-rule"></span></div>
+          <div class="stock-head"><span>Crop</span><span>Seeds</span><span>Harvest</span></div><div id="inventory"></div>
+        </section>
+        <section class="specimen" aria-label="Selected seed growth chart">
+          <div class="section-label"><span id="specimen-name"></span><span id="cycle"></span></div>
+          <canvas id="stages" width="480" height="116"></canvas>
+          <div class="stage-labels"><span>Sprout</span><span>Growing</span><span>Ripe</span></div>
+        </section>
+        <section class="postcard">
+          <div class="airmail"></div><div class="card-inner">
+            <div class="section-label"><span>Outgoing parcel</span><span id="order-num"></span></div>
+            <div class="address"><div><div class="to-line">Deliver to</div><h3 id="destination"></h3></div><canvas id="stamp" width="112" height="128"></canvas></div>
+            <div id="request"></div>
+            <button id="dispatch">Seal &amp; send <span>→</span></button>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <dialog id="dialog"><div class="dialog-paper"><div id="dialog-body"></div><div id="dialog-actions"></div></div></dialog>
+  </main>
+  <script src="garden.js"></script><script src="coast.js"></script><script src="botany.js"></script>
+  <script src="field.js"></script><script src="station-art.js"></script><script src="station.js"></script>
+</body>
+</html>
